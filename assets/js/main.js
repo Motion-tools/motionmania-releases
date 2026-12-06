@@ -66,29 +66,6 @@
     }
   }
 
-  // ---- Black Friday deal: one fixed end date for everyone; after it, the normal price shows.
-  var deals = document.querySelectorAll('[data-deal-end]');
-  if (deals.length) {
-    var end = Date.parse(deals[0].getAttribute('data-deal-end'));
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    var tick = function () {
-      var left = end - Date.now();
-      if (!(left > 0)) {
-        document.documentElement.classList.add('deal-over');
-        document.querySelectorAll('[data-deal-timer]').forEach(function (el) { el.textContent = 'ended'; });
-        return false;
-      }
-      var total = Math.floor(left / 1000);
-      var d = Math.floor(total / 86400);
-      var h = Math.floor((total % 86400) / 3600);
-      var m = Math.floor((total % 3600) / 60);
-      var sec = total % 60;
-      var text = (d > 0 ? d + 'd ' : '') + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's';
-      document.querySelectorAll('[data-deal-timer]').forEach(function (el) { el.textContent = text; });
-      return true;
-    };
-    if (tick()) var dealTimer = setInterval(function () { if (!tick()) clearInterval(dealTimer); }, 1000);
-  }
 })();
 
 // 3D clip ring: a gentle turn as the section crosses the viewport.

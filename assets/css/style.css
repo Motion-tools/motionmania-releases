@@ -860,20 +860,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .look-card__effects svg { width: 18px; height: 18px; }
 }
 
-/* ---------------- Black Friday deal (pricing + home Pro card) ---------------- */
-.deal { margin: var(--s-3) 0 2px; }
-.deal-tag { display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; background: rgb(74 222 128 / .12); color: #6ee7a0; border: 1px solid rgb(74 222 128 / .35); }
-.deal .price { margin-top: var(--s-3); }
-.deal .price s { color: var(--p-muted); text-decoration-thickness: 3px; font-size: .75em; margin-right: 4px; }
-.deal .price ins { text-decoration: none; color: #4ade80; }
-.deal-note { font-size: var(--t-small); color: var(--p-muted); margin: 8px 0 0; }
-.deal-note strong { color: var(--p-ink); font-weight: 600; }
-.deal-timer { font-family: var(--font-mono); font-size: 12px; color: var(--p-muted); margin: 8px 0 0; }
-.deal-timer b { color: var(--p-ink); font-weight: 600; }
-.deal-after { display: none; }
-.deal-over .deal { display: none; }
-.deal-over .deal-after { display: block; }
-
 /* ---------------- reviews ---------------- */
 .reviews { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
 @media (max-width: 760px) { .reviews { grid-template-columns: 1fr; } }
@@ -927,32 +913,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) { .ring__stage { transform: none; } }
 
-/* ---------------- live deal countdown ---------------- */
-.pc-timer, .deal-timer { display: inline-flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
-.pc-timer::before, .deal-timer::before {
-  content: ""; display: inline-block; vertical-align: middle; width: 6px; height: 6px; border-radius: 50%; background: #4ade80;
-  box-shadow: 0 0 0 0 rgb(74 222 128 / .6); animation: mm-pulse 2s ease-out infinite; flex: none; margin-right: 7px;
-}
-.pc-timer b, .deal-timer b { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-@keyframes mm-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(74 222 128 / .55); }
-  70% { box-shadow: 0 0 0 6px rgb(74 222 128 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0); }
-}
-@media (prefers-reduced-motion: reduce) { .pc-timer::before, .deal-timer::before { animation: none; } }
-
 /* ---------------- homepage upgrade (2026-11-20) ---------------- */
-/* Black Friday bar: one line on top, gone when the deal ends (.deal-over). */
-.promo.deal { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px;
-  padding: 9px 16px; background: linear-gradient(90deg, rgb(255 45 85 / .16), rgb(74 222 128 / .10)); border-bottom: 1px solid rgb(255 255 255 / .07);
-  color: var(--p-ink); font-size: 13px; text-decoration: none; }
-.promo.deal:hover { background: linear-gradient(90deg, rgb(255 45 85 / .22), rgb(74 222 128 / .14)); }
-.promo__tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; background: var(--p-accent); color: #fff; }
-.promo s { color: var(--p-muted); }
-.promo b { color: #4ade80; font-weight: 600; }
-.promo__timer { font-family: var(--font-mono); font-size: 12px; color: var(--p-muted); }
-.promo__timer b { color: var(--p-ink); }
-
 /* Stats line above the headline (mono, quiet). */
 .hero__stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 18px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--p-muted); }
 .hero__stats b { color: var(--p-accent); font-weight: 600; }
@@ -981,14 +942,5 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .appcard figcaption b { color: var(--p-ink); font-weight: 600; }
 .appcard figcaption span { color: var(--p-muted); font-size: var(--t-small); }
 @media (max-width: 900px) { .appgrid { grid-template-columns: 1fr; } }
-/* The promo bar lives inside the fixed header: push the hero down while it shows. */
-html:not(.deal-over) .hero { padding-top: 106px; }
-@media (max-width: 1024px) { html:not(.deal-over) .hero { padding-top: 186px; } }
 /* The hero now holds a real screenshot: size to it, not to the old drawn mock-up. */
 .hero__art:has(.appshot) { aspect-ratio: auto; background: none; overflow: visible; border-radius: 0; align-self: center; }
-@media (max-width: 560px) {
-  .promo.deal { flex-wrap: nowrap; gap: 8px; padding: 7px 10px; font-size: 12px; white-space: nowrap; }
-  .promo s, .promo__long { display: none; }
-  .promo__tag { font-size: 9px; padding: 2px 6px; }
-  .promo__timer { font-size: 11px; }
-}
