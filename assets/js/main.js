@@ -66,6 +66,87 @@
     }
   }
 
+  // ---- Holiday deal: one fixed end date for everyone; after it, the normal price shows.
+  var deals = document.querySelectorAll('[data-deal-end]');
+  if (deals.length) {
+    var end = Date.parse(deals[0].getAttribute('data-deal-end'));
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var left = end - Date.now();
+      if (!(left > 0)) {
+        document.documentElement.classList.add('deal-over');
+        document.querySelectorAll('[data-deal-timer]').forEach(function (el) { el.textContent = 'ended'; });
+        return false;
+      }
+      var total = Math.floor(left / 1000);
+      var d = Math.floor(total / 86400);
+      var h = Math.floor((total % 86400) / 3600);
+      var m = Math.floor((total % 3600) / 60);
+      var sec = total % 60;
+      var text = (d > 0 ? d + 'd ' : '') + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's';
+      document.querySelectorAll('[data-deal-timer]').forEach(function (el) { el.textContent = text; });
+      return true;
+    };
+    if (tick()) var dealTimer = setInterval(function () { if (!tick()) clearInterval(dealTimer); }, 1000);
+  }
+  // ---- Holiday snow: a light canvas layer, only while the deal is on, never blocks clicks.
+  var SNOW_END = Date.parse('2027-01-02T08:00:00Z');
+  if (!reduce && Date.now() < SNOW_END) {
+    var canvas = document.createElement('canvas');
+    canvas.className = 'snow';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var flake = document.createElement('canvas'); // one soft dot, drawn once and reused
+    flake.width = flake.height = 32;
+    var fx = flake.getContext('2d');
+    var glow = fx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    glow.addColorStop(0, 'rgba(255,255,255,1)');
+    glow.addColorStop(0.45, 'rgba(235,244,255,.85)');
+    glow.addColorStop(1, 'rgba(235,244,255,0)');
+    fx.fillStyle = glow;
+    fx.fillRect(0, 0, 32, 32);
+
+    var w = 0, h = 0, flakes = [], last = 0;
+    var make = function (y) {
+      var depth = Math.random(); // far flakes are small, slow and faint
+      return {
+        x: Math.random() * w, y: y, size: 2 + depth * depth * 9,
+        speed: 18 + depth * 55, alpha: 0.25 + depth * 0.6,
+        swing: 8 + Math.random() * 22, phase: Math.random() * 6.28
+      };
+    };
+    var size = function () {
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * ratio; canvas.height = h * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      var want = Math.min(150, Math.round(w / 9));
+      while (flakes.length < want) flakes.push(make(Math.random() * h));
+      flakes.length = want;
+    };
+    var draw = function (now) {
+      var dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+      var wind = Math.sin(now / 7000) * 14;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.speed * dt;
+        f.x += wind * dt * (f.size / 8);
+        var x = f.x + Math.sin(now / 1400 + f.phase) * f.swing;
+        if (f.y > h + 12) { flakes[i] = f = make(-12); }
+        if (f.x > w + 30) f.x = -30; else if (f.x < -30) f.x = w + 30;
+        ctx.globalAlpha = f.alpha;
+        ctx.drawImage(flake, x - f.size / 2, f.y - f.size / 2, f.size, f.size);
+      }
+      requestAnimationFrame(draw); // browsers pause this in hidden tabs
+    };
+    size();
+    window.addEventListener('resize', size);
+    requestAnimationFrame(draw);
+  }
+
 })();
 
 // 3D clip ring: a gentle turn as the section crosses the viewport.
