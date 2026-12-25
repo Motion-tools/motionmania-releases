@@ -25,9 +25,12 @@
     a { color: #be123c; }
     .small { font-size: 12px; color: #6b6974; }
     .back { display: inline-block; margin-bottom: 20px; font-size: 13px; text-decoration: none; }
+    body:has(#sale-bar) { padding-top: 60px; }
   </style>
 </head>
 <body>
+  <p id="sale-bar" style="position:fixed;top:0;left:0;right:0;margin:0;padding:10px 16px;text-align:center;font-size:13px;color:#fff;background:linear-gradient(90deg,#7a0f24,#14402b 50%,#7a0f24)">Holiday sale: <b style="color:#ffd66b">35% off</b> Pro with code <b style="color:#ffd66b">Year2027</b> until January 7</p>
+  <script>if (Date.now() >= Date.parse('2027-01-08T08:00:00Z')) document.getElementById('sale-bar').remove();</script>
   <main>
     <a class="back" href="/pricing">← Pricing</a>
     <p class="eyebrow">Motion Mania Pro</p>
