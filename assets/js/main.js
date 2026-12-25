@@ -125,9 +125,9 @@
     flake.width = flake.height = 32;
     var fx = flake.getContext('2d');
     var glow = fx.createRadialGradient(16, 16, 0, 16, 16, 16);
-    glow.addColorStop(0, 'rgba(255,255,255,1)');
-    glow.addColorStop(0.45, 'rgba(235,244,255,.85)');
-    glow.addColorStop(1, 'rgba(235,244,255,0)');
+    glow.addColorStop(0, 'rgba(134,170,214,1)');
+    glow.addColorStop(0.45, 'rgba(150,184,224,.8)');
+    glow.addColorStop(1, 'rgba(150,184,224,0)');
     fx.fillStyle = glow;
     fx.fillRect(0, 0, 32, 32);
 
@@ -135,7 +135,7 @@
     crystal.width = crystal.height = 48;
     var cx = crystal.getContext('2d');
     cx.translate(24, 24);
-    cx.strokeStyle = '#eef6ff';
+    cx.strokeStyle = '#7fa6d6';
     cx.lineWidth = 2.5;
     cx.lineCap = 'round';
     for (var a = 0; a < 6; a++) {
