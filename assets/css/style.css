@@ -996,3 +996,6 @@ html:not(.deal-over) .hero { padding-top: 106px; }
 /* ---------------- holiday snow ---------------- */
 .snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
 @media print { .snow { display: none; } }
+
+/* narrow phones: the code and timer matter more than the tag */
+@media (max-width: 480px) { .promo.deal .promo__tag { display: none; } }
