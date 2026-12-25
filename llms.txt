@@ -3,7 +3,7 @@
 > Motion Mania is a desktop app for macOS and Windows that edits broadcasts you own or have permission to use into vertical 1080×1920 clips with captions and sound. Detection, editing and rendering run on your own computer.
 
 - Free plan: editing, Manual Edit (cuts, captions, text, stickers, music, 13 sound effects), merge clips, post manually.
-- Pro: $24.99/month (code NewHoliday takes $15 off the first month until January 1, 2027). Adds Pro Edit, up to 3 live streams at once, the phone app, Storyline (AI story arcs), AI titles and the AI quality check, and auto-upload to YouTube Shorts and TikTok (coming soon).
+- Pro: $15/month (code Year2027 takes 35% off the first month until January 7, 2027). Adds Pro Edit, up to 3 live streams at once, the phone app, Storyline (AI story arcs), AI titles and the AI quality check, and auto-upload to YouTube Shorts and TikTok (coming soon).
 - Support: support@motionmania.app
 
 ## Product

@@ -89,8 +89,32 @@
     };
     if (tick()) var dealTimer = setInterval(function () { if (!tick()) clearInterval(dealTimer); }, 1000);
   }
+  // ---- Sale code: tap to copy.
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var label = btn.querySelector('span');
+      var done = function (text) {
+        label.textContent = text;
+        setTimeout(function () { label.textContent = 'Copy'; }, 2000);
+      };
+      var code = btn.getAttribute('data-copy');
+      var oldWay = function () { // for browsers that block the clipboard API
+        var box = document.createElement('textarea');
+        box.value = code;
+        document.body.appendChild(box);
+        box.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        box.remove();
+        done(ok ? 'Copied ✓' : 'Type it');
+      };
+      if (!navigator.clipboard) return oldWay();
+      navigator.clipboard.writeText(code).then(function () { done('Copied ✓'); }, oldWay);
+    });
+  });
+
   // ---- Holiday snow: a light canvas layer, only while the deal is on, never blocks clicks.
-  var SNOW_END = Date.parse('2027-01-02T08:00:00Z');
+  var SNOW_END = Date.parse('2027-01-08T08:00:00Z');
   if (!reduce && Date.now() < SNOW_END) {
     var canvas = document.createElement('canvas');
     canvas.className = 'snow';
@@ -106,6 +130,22 @@
     glow.addColorStop(1, 'rgba(235,244,255,0)');
     fx.fillStyle = glow;
     fx.fillRect(0, 0, 32, 32);
+
+    var crystal = document.createElement('canvas');
+    crystal.width = crystal.height = 48;
+    var cx = crystal.getContext('2d');
+    cx.translate(24, 24);
+    cx.strokeStyle = '#eef6ff';
+    cx.lineWidth = 2.5;
+    cx.lineCap = 'round';
+    for (var a = 0; a < 6; a++) {
+      cx.rotate(Math.PI / 3);
+      cx.beginPath();
+      cx.moveTo(0, 0); cx.lineTo(0, -21);
+      cx.moveTo(0, -12); cx.lineTo(-6, -18);
+      cx.moveTo(0, -12); cx.lineTo(6, -18);
+      cx.stroke();
+    }
 
     var w = 0, h = 0, flakes = [], last = 0;
     var make = function (y) {
@@ -138,7 +178,16 @@
         if (f.y > h + 12) { flakes[i] = f = make(-12); }
         if (f.x > w + 30) f.x = -30; else if (f.x < -30) f.x = w + 30;
         ctx.globalAlpha = f.alpha;
-        ctx.drawImage(flake, x - f.size / 2, f.y - f.size / 2, f.size, f.size);
+        if (i % 9 === 0) {
+          var s = f.size + 7;
+          ctx.save();
+          ctx.translate(x, f.y);
+          ctx.rotate(now / 2600 + f.phase);
+          ctx.drawImage(crystal, -s / 2, -s / 2, s, s);
+          ctx.restore();
+        } else {
+          ctx.drawImage(flake, x - f.size / 2, f.y - f.size / 2, f.size, f.size);
+        }
       }
       requestAnimationFrame(draw); // browsers pause this in hidden tabs
     };

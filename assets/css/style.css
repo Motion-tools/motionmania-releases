@@ -997,5 +997,62 @@ html:not(.deal-over) .hero { padding-top: 106px; }
 .snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
 @media print { .snow { display: none; } }
 
-/* narrow phones: the code and timer matter more than the tag */
-@media (max-width: 480px) { .promo.deal .promo__tag { display: none; } }
+/* ---------------- Christmas & New Year sale ---------------- */
+.promo.deal { position: relative; padding: 10px 16px 15px; border-bottom: 0;
+  background: linear-gradient(90deg, #7a0f24, #14402b 50%, #7a0f24); color: #fff; }
+.promo.deal:hover { background: linear-gradient(90deg, #8d1229, #185036 50%, #8d1229); }
+.promo.deal b { color: #ffd66b; }
+.promo__tag { background: #fff; color: #9c1330; font-weight: 600; }
+.promo__code { font-style: normal; font-family: var(--font-mono); font-weight: 700; letter-spacing: .06em; color: #ffd66b; border: 1px dashed rgb(255 214 107 / .7); border-radius: 6px; padding: 1px 7px; }
+.promo.deal .promo__timer { color: rgb(255 255 255 / .75); }
+.promo.deal .promo__timer b { color: #fff; }
+/* string of lights along the bottom of the bar */
+.promo.deal::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 9px; pointer-events: none;
+  background:
+    radial-gradient(circle at 9px 4.5px, #ff4d6d 3px, transparent 4px) 0 0 / 72px 9px repeat-x,
+    radial-gradient(circle at 27px 4.5px, #ffd66b 3px, transparent 4px) 0 0 / 72px 9px repeat-x,
+    radial-gradient(circle at 45px 4.5px, #4ade80 3px, transparent 4px) 0 0 / 72px 9px repeat-x,
+    radial-gradient(circle at 63px 4.5px, #60b7ff 3px, transparent 4px) 0 0 / 72px 9px repeat-x;
+  animation: xmas-twinkle 1.8s ease-in-out infinite alternate; }
+@keyframes xmas-twinkle { from { opacity: 1; filter: brightness(1.25); } to { opacity: .55; filter: brightness(.9); } }
+
+.xmas-wrap { margin-top: 24px; margin-bottom: 24px; }
+.xmas { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; margin: 0 0 28px; padding: 30px 32px; text-align: left;
+  border: 1px solid rgb(255 214 107 / .35); border-radius: 24px; overflow: hidden;
+  background:
+    radial-gradient(420px 220px at 0% 0%, rgb(255 45 85 / .30), transparent 70%),
+    radial-gradient(420px 220px at 100% 100%, rgb(34 197 94 / .24), transparent 70%),
+    #121016;
+  box-shadow: 0 30px 70px -40px rgb(255 45 85 / .6); }
+.xmas-wrap .xmas { margin: 0; }
+.xmas__off { display: grid; place-content: center; text-align: center; width: 132px; height: 132px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ff6b86, #c8102e 68%); box-shadow: 0 0 0 4px rgb(255 214 107 / .85), 0 18px 40px -16px #000; color: #fff; }
+.xmas__off b { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; letter-spacing: -.05em; }
+.xmas__off span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.xmas__kicker { margin: 0 0 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #ffd66b; }
+.xmas__text h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.12; }
+.xmas__text p:last-child { margin: 0; color: var(--p-muted); font-size: var(--t-small); }
+.xmas__text p b { color: #4ade80; }
+.xmas__claim { display: grid; justify-items: center; gap: 10px; }
+.xmas__timer { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--p-muted); font-variant-numeric: tabular-nums; }
+.xmas__timer b { color: var(--p-ink); }
+.code { display: inline-flex; align-items: center; gap: 12px; margin-top: 10px; padding: 9px 10px 9px 16px; cursor: pointer;
+  border: 1.5px dashed rgb(255 214 107 / .75); border-radius: 12px; background: rgb(255 214 107 / .08); color: var(--p-ink); }
+.code:hover { background: rgb(255 214 107 / .16); }
+.code:focus-visible { outline: 2px solid #ffd66b; outline-offset: 2px; }
+.code b { font-family: var(--font-mono); font-size: 1.05rem; letter-spacing: .08em; color: #ffd66b; }
+.code span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 7px; background: #ffd66b; color: #1a1206; }
+.xmas .code { margin-top: 0; }
+.deal .code { display: flex; width: max-content; max-width: 100%; }
+/* snow resting on the Pro card */
+.deal-over .xmas { display: none; }
+html:not(.deal-over) .pc-card--pro::before, html:not(.deal-over) .plan--pro::before {
+  content: ""; position: absolute; left: 20px; right: 20px; top: -5px; height: 18px; pointer-events: none; border-radius: 9px 9px 0 0;
+  background:
+    linear-gradient(#f4f9ff, #f4f9ff) 0 0 / 100% 7px no-repeat,
+    radial-gradient(ellipse 17px 7px at 50% 0, #f4f9ff 96%, transparent) 0 6px / 53px 9px repeat-x,
+    radial-gradient(ellipse 10px 11px at 50% 0, #f4f9ff 96%, transparent) 19px 6px / 87px 12px repeat-x;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }
+.plan--pro { position: relative; }
+@media (max-width: 860px) { .xmas { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 26px 20px; gap: 18px; } }
+@media (max-width: 560px) { .promo.deal .promo__tag { display: none; } .xmas__off { width: 110px; height: 110px; } .xmas__off b { font-size: 2.1rem; } }
