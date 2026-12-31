@@ -56,18 +56,19 @@
   <div class="wrap">
     <div class="prose">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 7 November 2026</p>
+      <p class="updated">Last updated: 31 December 2026</p>
 
       <p>Motion Mania is a desktop application that clips live streams. This policy explains what we collect, what stays on your computer, and what you can delete.</p>
 
       <p>Motion Mania is operated by <strong>Pritam Sapkota</strong>, a sole proprietor in Ontario, Canada.</p>
 
-      <p><strong>The short version:</strong> your video files never leave your computer. We collect the minimum needed for an account, a licence and optional AI features. We do not sell data, and this website uses no advertising or analytics cookies.</p>
+      <p><strong>The short version:</strong> your videos are processed on your computer, and a finished video is sent out only when you upload or post it to an account you connected. We collect the minimum needed for an account, a licence and optional AI features. We do not sell data, and this website uses no advertising or analytics cookies.</p>
 
       <h2>1. Data that stays on your computer</h2>
       <ul>
         <li><strong>Recorded streams and clips.</strong> Recorded footage, rendered clips, thumbnails and edit history are stored in the app's local buffer folder. They are not uploaded to us.</li>
-        <li><strong>Connected account tokens.</strong> If you connect YouTube or TikTok, the access and refresh tokens are stored on your computer and encrypted with your operating system's secure storage (Keychain on macOS, DPAPI on Windows). They are sent only to the platform they belong to.</li>
+        <li><strong>Browser cookies (optional).</strong> If you turn on “Use YouTube cookies” or choose a cookies.txt file, the app reads your browser’s YouTube sign-in cookies on your computer and sends them only to YouTube when it opens a YouTube link. They are never sent to us. You can turn this off in the app at any time.</li>
+        <li><strong>Connected account tokens.</strong> If you connect YouTube or TikTok, the access and refresh tokens are stored on your computer and encrypted with your operating system's secure storage (Keychain on macOS, DPAPI on Windows). They are sent only to the platform they belong to, except that TikTok sign-in also passes through our server (see section 2).</li>
         <li><strong>Passwords.</strong> If you create an email and password account, we store only a scrypt hash and salt. We never store the password itself.</li>
         <li><strong>Per-install secrets.</strong> Session-signing keys and push-notification keys are generated on your machine and stay there.</li>
       </ul>
@@ -80,25 +81,31 @@
         <li>A subscription identifier from our payment provider (never your card number)</li>
         <li>Counters needed to enforce plan limits, such as how many AI requests an account has made in the current month</li>
         <li>Basic technical logs (time, IP address, request type) used for security and abuse prevention</li>
+        <li>If you vote on a Storyline idea: your vote and that story’s title, hook and score, stored under a scrambled user ID</li>
+        <li>Error reports (on by default): a short error message, app version and system type under a random install ID, with file paths, email addresses, links and keys removed before sending</li>
       </ul>
-      <p>We do not store your stream recordings, your clips, your transcripts, or your platform tokens on our servers.</p>
+      <p>We do not store your stream recordings, your clips, your transcripts, or your YouTube tokens on our servers. For TikTok, the sign-in code and refresh token pass through our server to get an access token from TikTok; we do not store them.</p>
 
       <h2>3. AI features</h2>
-      <p>Pro plans include AI-written titles and an AI rating. Our AI provider is <strong>Anthropic</strong> (the Claude models). When these run, the app sends the following through our proxy:</p>
+      <p>Pro plans include AI features such as titles, ratings, editing suggestions, visual review and the assistant. Our AI provider is <strong>Anthropic</strong> (the Claude models). When these run, the app sends the following through our proxy:</p>
       <ul>
-        <li>Up to three still frames from the candidate clip</li>
-        <li>The transcript of the clip</li>
+        <li>Still frames from the clip or recording. Usually a few; visual review and story edits send many, combined into grid images</li>
+        <li>The transcript, and the video’s title</li>
+        <li>What you type to the assistant</li>
         <li>A sample of chat messages, as text only, without usernames</li>
       </ul>
-      <p>It does not send the video file. We do not use this content to train models, and we do not keep copies of prompts or responses beyond short-lived operational logs. Anthropic processes the request under its own terms. If you are on the Free plan, or AI features are switched off, this data is not sent at all.</p>
+      <p>It does not send the video file. We do not use this content to train models, and we do not keep copies of prompts or responses beyond short-lived operational logs. Anthropic processes the request under its own terms. If you are on the Free plan, or AI features are switched off, this data is not sent at all. If you set up your own AI provider or a local model in the app, the data goes to that provider instead.</p>
 
-      <h2>4. Google (YouTube) data</h2>
-      <p>If you connect a YouTube channel, Motion Mania requests the <code>youtube.upload</code> and <code>youtube.readonly</code> scopes, plus basic sign-in scopes. It uses them only to:</p>
+      <h2>4. YouTube and Google data</h2>
+      <p>Motion Mania uses <strong>YouTube API Services</strong>. By using Motion Mania’s YouTube features you agree to be bound by the <a href="https://www.youtube.com/t/terms" rel="noopener nofollow">YouTube Terms of Service</a>. Google’s handling of your data is described in the <a href="http://www.google.com/policies/privacy" rel="noopener nofollow">Google Privacy Policy</a>.</p>
+      <p>If you connect a YouTube channel, Motion Mania requests the <code>youtube.upload</code> and <code>youtube.readonly</code> scopes. It uses them only to:</p>
       <ul>
-        <li>Identify which channel is connected</li>
-        <li>Upload videos that you have explicitly approved</li>
+        <li>Show the name of the connected channel</li>
+        <li>Upload videos that you have explicitly approved, with the title and description you see</li>
       </ul>
-      <p>Motion Mania's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener nofollow">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google user data for advertising, we do not sell it, and we do not transfer it to third parties except as necessary to provide the upload feature or as required by law. You can disconnect at any time in the app or at <a href="https://myaccount.google.com/permissions" rel="noopener nofollow">myaccount.google.com/permissions</a>.</p>
+      <p>The channel name and the access tokens are stored on your computer only. Uploaded videos and their details are sent to YouTube.</p>
+      <p>Motion Mania's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener nofollow">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google user data for advertising, we do not sell it, and we do not transfer it to third parties except as necessary to provide the upload feature or as required by law.</p>
+      <p><strong>Removing access.</strong> Disconnecting in the app deletes the stored tokens and channel name from your computer. To revoke Motion Mania’s access to your Google account, use the <a href="https://security.google.com/settings/security/permissions" rel="noopener nofollow">Google security settings page</a>. To have any other data deleted, or to ask a question or complain about privacy, email <a href="contact.html">support@motionmania.app</a>.</p>
 
       <h2>5. TikTok data</h2>
       <p>If you connect TikTok, Motion Mania receives an access token and basic profile information (display name and open ID). It uses the upload scope only to send videos you approved to your TikTok inbox or drafts. It does not read your videos, followers, messages or analytics. You can revoke access in the TikTok app under <em>Settings → Security and permissions → Apps and services</em>, or by disconnecting in Motion Mania.</p>
@@ -114,7 +121,7 @@
         <li><strong>Payment provider</strong> (merchant of record) — card payments, tax, invoices and subscription status. We never receive your card number.</li>
         <li><strong>Cloudflare</strong> — website hosting, DNS, the private phone-app tunnel and basic security logs (IP address, time, request type).</li>
         <li><strong>Your browser's push service</strong> (Apple, Google or Mozilla) — delivers “clip ready” notifications to your phone. The payload is a clip title and ID, not the video.</li>
-        <li><strong>Google and TikTok</strong> — only when you connect an account, and only to upload the clips you approve.</li>
+        <li><strong>Google and TikTok</strong> — when you connect an account and upload the clips you approve, and when you paste a YouTube link for the app to read.</li>
       </ul>
       <p>We do not sell personal information, and we do not share it with anyone for advertising.</p>
 
